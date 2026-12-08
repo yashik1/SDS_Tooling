@@ -1,0 +1,2 @@
+# Apache-only config; not used on Vercel
+.htaccess

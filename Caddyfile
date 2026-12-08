@@ -1,0 +1,40 @@
+{
+	admin off
+	auto_https off
+}
+
+# Railway terminates HTTPS at its edge and passes the port in $PORT.
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Keep the Railway address out of search results; only the real domain should be indexed.
+	@railway host *.up.railway.app
+	header @railway X-Robots-Tag "noindex"
+
+	# Old URLs from the previous site.
+	redir /contactus.php /contact.html 301
+	redir /privacy-policy.htm /privacy-policy.html 301
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=2592000"
+
+	file_server
+
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+		respond "{err.status_code} {err.status_text}"
+	}
+}

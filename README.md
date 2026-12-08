@@ -73,6 +73,17 @@ Each page targets its own cluster, so pages don't compete with each other. Keywo
 
 After launch: submit `https://www.sdstooling.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and make sure the **Google Business Profile** uses the same name, address and phone as the website.
 
+## Hosting (Railway)
+
+The site is hosted on **Railway** (workspace "yashik1's Projects", project `sds-tooling`), deployed from this GitHub repo. The `Dockerfile` at the repo root builds a small [Caddy](https://caddyserver.com) image that serves `site/`.
+
+- **Every push to `main` redeploys automatically.**
+- `Caddyfile` holds the Railway equivalents of `.htaccess`: the `contactus.php` and `privacy-policy.htm` 301 redirects, the security headers, gzip/zstd compression, asset caching and the custom 404 page. It also sends `X-Robots-Tag: noindex` on `*.up.railway.app` addresses, so the Railway URL isn't indexed as a duplicate of the real domain.
+- **Connecting sdstooling.com**: in Railway, open the service → Settings → Networking → Custom Domain, add `www.sdstooling.com` (and `sdstooling.com`), then create the DNS records Railway shows at the domain registrar. HTTPS certificates are issued automatically. Once DNS points to Railway, the compromised old host is no longer serving the site, but still clean up or close that hosting account.
+- Because the build runs locally (`python _build/build.py`), commit the regenerated `site/` files along with any template changes.
+
+**Alternative host (Vercel).** `site/vercel.json` and `site/.vercelignore` carry the same redirects and headers for Vercel. To use Vercel instead, import the repo in the Vercel dashboard with **Root Directory = `site`**, Framework "Other" and no build command. The Dockerfile is ignored there.
+
 ## Preview locally
 
 ```powershell
