@@ -1,0 +1,88 @@
+# SDS Tooling Inc. - Website Redesign
+
+A fast, modern, SEO-optimized replacement for **sdstooling.com**: custom mold design, CNC programming and tooling in Brampton, Ontario.
+
+- Plain static HTML/CSS/JS: no framework, no database, no plugins. It runs on any web host.
+- Responsive (desktop, tablet, mobile) and accessible (skip link, focus states, reduced-motion support).
+- Animated "blueprint" hero (a blow-mold section drawing that opens and closes like a production cycle).
+- Built around a keyword map for Brampton, GTA and Ontario mold-making searches (see below).
+
+```
+site/          <- the finished website: upload the CONTENTS of this folder to the web host
+_build/        <- page templates and build script (edit these, then rebuild)
+  build.py     <- contact details, page titles, meta descriptions, FAQ, structured data
+  partials/    <- shared head, header, footer, call-to-action, page hero
+  pages/       <- the body content of each page
+```
+
+## Before going live: details to fill in
+
+Open `_build/build.py` and edit the `SITE` block at the top, then run `python _build/build.py`.
+
+| Setting | Current value | Notes |
+|---|---|---|
+| `phone_display` / `phone_tel` | `905-XXX-XXXX` placeholder | **Required.** Shown in the header CTA, footer and contact page |
+| `email` | `info@sdstooling.com` | **Confirm** this is the inbox that should receive quote requests |
+| `street`, `postal` | empty (only "Brampton, ON" is shown) | Add the street address for local SEO (Google Maps and schema) |
+| `hours` | empty (hidden) | Optional, e.g. `Mon-Fri, 8:00 am - 5:00 pm` |
+| `form_endpoint` | empty | Optional. Without it, the quote form opens the visitor's email app pre-filled. For true form submission, create a free [Formspree](https://formspree.io) form and paste its URL here |
+
+**Content to confirm with the client**
+- **Logo**: the header uses a placeholder "mold halves" mark plus an "SDS / Tooling Inc." wordmark. Swap in the official logo if preferred.
+- **Machine name**: the old site says "IKIGI TUR15". This was corrected to **Ikegai TUR15** (the Japanese CNC lathe maker). Please confirm.
+- **Client list**: "Breyer Castings Technogies" was corrected to "Technologies". Confirm all five clients are still happy to be listed.
+- **Rapid prototyping**: the old Aftermarket page contained an unfinished note ("SLS, SLA, FDM - pick the one we use"). The new copy only says *CNC-machined* rapid prototypes. Add 3D printing if SDS offers it.
+- **Project photos**: the Aftermarket page uses illustrations for "sample → 3D model → mold". Real photos (for example the rubber mold project mentioned on the old site) would strengthen it.
+- **Privacy policy**: a plain-language PIPEDA-style policy replaces the old "coming soon" page. Have it reviewed.
+
+## ⚠️ Security issue on the current live site
+
+While reviewing sdstooling.com (December 2026), we found:
+- The homepage loads a script from **`stay.linestoget.com`**, a domain associated with injected redirect malware.
+- `services.html` redirected to a spam domain, and `contactus.php` redirected to an unrelated software site.
+- `index.html` returns a 404 error.
+
+The hosting account appears to be **compromised**. Before uploading the new site:
+1. Change the hosting control-panel, FTP and database passwords.
+2. Delete **all** old files on the server (including any unknown `.php` files and `.htaccess`), then upload the new `site/` folder.
+3. Ask the host to scan the account, and request a review in Google Search Console if Google has flagged the site.
+
+## Keyword strategy
+
+Each page targets its own cluster, so pages don't compete with each other. Keywords appear in the `<title>`, meta description, H1, headings, body copy, image/SVG descriptions and schema.org data.
+
+| Page | Primary keywords | Supporting keywords |
+|---|---|---|
+| Home `index.html` | mold maker Brampton · custom mold manufacturing Ontario | mold design and CNC programming, plastic mold tooling GTA, blow molds, roto molds, thermoforming molds, prototype molds |
+| Services `services.html` | mold making services · tooling services Brampton | turnkey mold projects, onsite engineering consulting, 3D modeling services, CAD conversion |
+| Design & Programming `design_programming.html` | mold design services · CNC programming services | product design, surface modeling, reverse engineering, 2D to 3D CAD conversion, blow mold design, vacuum forming design, pattern design |
+| Molds & Tooling `molds_tooling.html` | custom molds Ontario · CNC machining Brampton | extrusion blow molds, rotational / roto molds, thermoforming molds, compression molds, stamping dies, prototype molds, aluminum molds, jigs and fixtures |
+| Aftermarket `aftermarket.html` | aftermarket plastic parts · reverse engineering services | sample part to 3D model, 2D drawing to 3D model, rapid prototyping, replacement part molds |
+| Company `company.html` | family-owned mold shop Brampton · tool and mold maker Ontario | near Toronto Pearson, lean manufacturing, just-in-time delivery |
+| Contact `contact.html` | mold quote Brampton · request a tooling quote | contact SDS Tooling |
+
+**Local SEO**: service-area chips and FAQ copy cover Brampton, Mississauga, Toronto, Etobicoke, Vaughan, Woodbridge, Concord, Caledon, Bolton, Milton, Oakville and Halton Hills.
+
+## Technical SEO included
+- Unique title, meta description and keywords on every page, plus canonical URLs, Open Graph and Twitter cards (`og-image.png` is 1200×630).
+- schema.org JSON-LD: `LocalBusiness` (services, area served), `WebSite`, `WebPage`, `BreadcrumbList`, `Service` on the service pages, and `FAQPage` on the homepage (eligible for FAQ rich results).
+- `sitemap.xml` and `robots.txt` are generated by the build.
+- Exactly one H1 per page, semantic landmarks and descriptive link text.
+- **Old URLs are preserved** (`design_programming.html`, `molds_tooling.html`, `aftermarket.html`, `company.html`, `services.html`), so existing rankings and backlinks carry over. `.htaccess` 301-redirects `contactus.php` → `contact.html` and `privacy-policy.htm` → `privacy-policy.html`.
+- `.htaccess` also forces HTTPS and www, and adds security headers, compression and caching (Apache hosts).
+
+After launch: submit `https://www.sdstooling.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and make sure the **Google Business Profile** uses the same name, address and phone as the website.
+
+## Preview locally
+
+```powershell
+python -m http.server 8765 --directory site
+```
+Then open http://localhost:8765.
+
+## Rebuild after editing
+
+```powershell
+python _build/build.py
+```
+Requires Python 3.9+. Pillow (`pip install pillow`) is optional; it regenerates `og-image.png` and the PNG icons.

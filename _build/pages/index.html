@@ -1,0 +1,344 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__kicker">Custom mold maker &amp; CNC tooling shop &middot; Brampton, Ontario</span>
+        <span class="hero__display">Quality parts start with a <span class="grad">quality&nbsp;mold.</span></span>
+      </h1>
+      <p class="hero__lead">SDS Tooling Inc. is a family-owned mold shop that designs, programs and machines custom molds for the plastics industry: extrusion blow molds, roto molds, thermoforming and compression tooling, and fast-turn prototype molds in aluminum, hybrid and steel.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="contact.html">Request a Quote [[i-arrow]]</a>
+        <a class="btn btn--ghost btn--lg" href="services.html">Explore Capabilities</a>
+      </div>
+      <ul class="hero__specs">
+        <li><b>50&Prime; &times; 20&Prime; &times; 20&Prime;</b>CNC machining envelope</li>
+        <li><b>4-axis ready</b>HAAS vertical machining</li>
+        <li><b>5,000 ft&sup2;</b>In-house facility</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <svg class="blueprint" viewBox="0 0 560 520" role="img" aria-labelledby="bp-title bp-desc">
+        <title id="bp-title">Section drawing of an extrusion blow mold</title>
+        <desc id="bp-desc">Animated technical drawing of two mold halves with a bottle-shaped cavity, cooling channels and dimension lines, opening and closing like a production cycle.</desc>
+        <defs>
+          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="7" stroke="rgba(143,163,184,.26)" stroke-width="1"/>
+          </pattern>
+          <linearGradient id="melt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFB547"/>
+            <stop offset="1" stop-color="#FF6A1F"/>
+          </linearGradient>
+          <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1.5L9 5 0 8.5z" fill="#8FA3B8"/>
+          </marker>
+        </defs>
+
+        <rect class="bp-frame draw" x="6" y="6" width="548" height="508" rx="6" pathLength="1"/>
+
+        <!-- dimensions -->
+        <g class="bp-dim">
+          <path class="bp-ext" d="M70 26v28M490 26v28M36 80h30M36 400h30"/>
+          <line class="draw" x1="72" y1="36" x2="488" y2="36" marker-start="url(#arw)" marker-end="url(#arw)" pathLength="1" style="--d:.5s"/>
+          <line class="draw" x1="46" y1="82" x2="46" y2="398" marker-start="url(#arw)" marker-end="url(#arw)" pathLength="1" style="--d:.6s"/>
+          <rect class="bp-label-bg" x="246" y="27" width="68" height="18"/>
+          <text class="bp-text bp-fade" x="280" y="40" text-anchor="middle" style="--d:1.2s">16.500</text>
+          <rect class="bp-label-bg" x="37" y="208" width="18" height="64"/>
+          <text class="bp-text bp-fade" x="50" y="240" text-anchor="middle" transform="rotate(-90 50 240)" style="--d:1.3s">12.800</text>
+        </g>
+
+        <!-- left half -->
+        <g class="half half--l">
+          <rect class="plate draw" x="70" y="60" width="30" height="360" pathLength="1" style="--d:.1s"/>
+          <rect class="block draw" x="100" y="80" width="180" height="320" pathLength="1" style="--d:.2s"/>
+          <path class="cavity draw" d="M280 80H262V128C262 150 200 160 200 195V335C200 358 215 370 240 370H280Z" pathLength="1" style="--d:.55s"/>
+          <g class="cool">
+            <circle class="draw" cx="140" cy="120" r="7" pathLength="1" style="--d:.9s"/>
+            <circle class="draw" cx="140" cy="200" r="7" pathLength="1" style="--d:.95s"/>
+            <circle class="draw" cx="140" cy="280" r="7" pathLength="1" style="--d:1s"/>
+            <circle class="draw" cx="140" cy="360" r="7" pathLength="1" style="--d:1.05s"/>
+          </g>
+          <g class="bolts">
+            <circle class="draw" cx="85" cy="74" r="5" pathLength="1" style="--d:1s"/>
+            <circle class="draw" cx="85" cy="406" r="5" pathLength="1" style="--d:1s"/>
+          </g>
+          <path class="bp-leader bp-fade" d="M140 367V452H28" style="--d:1.6s"/>
+          <text class="bp-text bp-fade" x="30" y="446" style="--d:1.7s">COOLING &#8960;.375 (4X)</text>
+        </g>
+
+        <!-- right half -->
+        <g class="half half--r">
+          <rect class="plate draw" x="460" y="60" width="30" height="360" pathLength="1" style="--d:.1s"/>
+          <rect class="block draw" x="280" y="80" width="180" height="320" pathLength="1" style="--d:.2s"/>
+          <path class="cavity draw" d="M280 80H298V128C298 150 360 160 360 195V335C360 358 345 370 320 370H280Z" pathLength="1" style="--d:.55s"/>
+          <g class="cool">
+            <circle class="draw" cx="420" cy="120" r="7" pathLength="1" style="--d:.9s"/>
+            <circle class="draw" cx="420" cy="200" r="7" pathLength="1" style="--d:.95s"/>
+            <circle class="draw" cx="420" cy="280" r="7" pathLength="1" style="--d:1s"/>
+            <circle class="draw" cx="420" cy="360" r="7" pathLength="1" style="--d:1.05s"/>
+          </g>
+          <g class="bolts">
+            <circle class="draw" cx="475" cy="74" r="5" pathLength="1" style="--d:1s"/>
+            <circle class="draw" cx="475" cy="406" r="5" pathLength="1" style="--d:1s"/>
+          </g>
+        </g>
+
+        <!-- molded part -->
+        <path class="part" d="M262 80V128C262 150 200 160 200 195V335C200 358 215 370 240 370H320C345 370 360 358 360 335V195C360 160 298 150 298 128V80Z"/>
+        <rect class="pin draw" x="271" y="50" width="18" height="40" rx="2" pathLength="1" style="--d:1.1s"/>
+        <line class="cl bp-fade" x1="280" y1="50" x2="280" y2="432" style="--d:1.4s"/>
+
+        <path class="bp-leader bp-fade" d="M262 360L262 482H28" style="--d:1.7s"/>
+        <text class="bp-text bp-fade" x="30" y="476" style="--d:1.8s">CAVITY &middot; SECTION A-A</text>
+
+        <!-- title block -->
+        <g class="bp-fade" style="--d:1.5s">
+          <rect class="tb" x="334" y="440" width="206" height="60"/>
+          <path class="tb-line" d="M334 460H540M334 480H540M450 480V500"/>
+          <text class="bp-text bp-text--strong" x="344" y="454">SDS TOOLING INC.</text>
+          <text class="bp-text" x="344" y="474">EXTRUSION BLOW MOLD</text>
+          <text class="bp-text" x="344" y="494">SCALE 1:4</text>
+          <text class="bp-text" x="460" y="494">REV C</text>
+        </g>
+      </svg>
+
+      <div class="float-card float-card--a">Mold materials<b>Aluminum &middot; Hybrid &middot; Steel</b></div>
+      <div class="float-card float-card--b">Design &rarr; CNC &rarr; Mold<b>All under one roof</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <ul class="marquee__group">
+      <li>Customer Focus</li><li>Quality Service</li><li>Reliability</li><li>Just-in-Time Delivery</li>
+      <li>Mold Design</li><li>CNC Programming</li><li>Blow Molds</li><li>Roto Molds</li><li>Thermoforming</li><li>Prototype Molds</li>
+    </ul>
+    <ul class="marquee__group">
+      <li>Customer Focus</li><li>Quality Service</li><li>Reliability</li><li>Just-in-Time Delivery</li>
+      <li>Mold Design</li><li>CNC Programming</li><li>Blow Molds</li><li>Roto Molds</li><li>Thermoforming</li><li>Prototype Molds</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">What we offer</span>
+        <h2 id="services-title">Everything your mold needs, from first sketch to finished steel.</h2>
+      </div>
+      <p class="reveal" style="--rd:.1s">One engineering team handles part design, mold design, CNC programming and machining in-house, so nothing gets lost between suppliers and your project stays on schedule and on budget.</p>
+    </header>
+
+    <div class="cards">
+      <a class="card reveal" href="design_programming.html">
+        <span class="card__num">01</span>
+        <span class="card__icon">[[i-design]]</span>
+        <h3>Mold Design &amp; CNC Programming</h3>
+        <p>Product and mold design, surface modeling and CNC programming that turn your concept into a cost-effective, manufacturable mold.</p>
+        <span class="card__more">Design services [[i-arrow]]</span>
+      </a>
+      <a class="card reveal" href="molds_tooling.html" style="--rd:.06s">
+        <span class="card__num">02</span>
+        <span class="card__icon">[[i-mold]]</span>
+        <h3>Custom Molds &amp; Tooling</h3>
+        <p>Extrusion blow molds, roto molds, thermoforming and compression molds, stamping dies and prototype molds in aluminum, hybrid and steel.</p>
+        <span class="card__more">Molds &amp; tooling [[i-arrow]]</span>
+      </a>
+      <a class="card reveal" href="services.html#turnkey" style="--rd:.12s">
+        <span class="card__num">03</span>
+        <span class="card__icon">[[i-key]]</span>
+        <h3>Turnkey Projects &amp; Custom Orders</h3>
+        <p>Complete turnkey mold projects, or one-off parts, tooling and fixtures built exactly to your drawings, samples or specifications.</p>
+        <span class="card__more">Turnkey projects [[i-arrow]]</span>
+      </a>
+      <a class="card reveal" href="services.html#consulting">
+        <span class="card__num">04</span>
+        <span class="card__icon">[[i-hardhat]]</span>
+        <h3>Onsite Engineering Consulting</h3>
+        <p>Our engineers come to your facility to work through part design, tooling and production challenges alongside your team.</p>
+        <span class="card__more">Consulting [[i-arrow]]</span>
+      </a>
+      <a class="card reveal" href="design_programming.html#cad-conversion" style="--rd:.06s">
+        <span class="card__num">05</span>
+        <span class="card__icon">[[i-cube]]</span>
+        <h3>3D Modeling &amp; CAD Conversion</h3>
+        <p>Accurate 3D models from 2D prints, sketches or physical samples, plus model conversion between CAD formats.</p>
+        <span class="card__more">3D modeling [[i-arrow]]</span>
+      </a>
+      <a class="card reveal" href="aftermarket.html" style="--rd:.12s">
+        <span class="card__num">06</span>
+        <span class="card__icon">[[i-scan]]</span>
+        <h3>Aftermarket Parts &amp; Reverse Engineering</h3>
+        <p>No CAD data? Send a sample part. We'll reverse engineer it, prototype it and build the mold to produce it.</p>
+        <span class="card__more">Aftermarket parts [[i-arrow]]</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MOLD TYPES -->
+<section class="section section--dark section--grid" aria-labelledby="molds-title">
+  <div class="container">
+    <header class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">Molds &amp; tooling we build</span>
+        <h2 id="molds-title">Custom molds for every plastics process.</h2>
+      </div>
+      <p class="reveal" style="--rd:.1s">Whether you run extrusion blow molding, rotational molding, thermoforming or compression molding, we machine tooling to suit your process, your material and your production volume.</p>
+    </header>
+
+    <ul class="mold-list">
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#extrusion-blow-molds"><span class="mold-row__idx">01</span><h3>Extrusion Blow Molds</h3><p>Precision-machined blow molds for bottles, containers and hollow plastic parts.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#roto-molds"><span class="mold-row__idx">02</span><h3>Rotational (Roto) Molds</h3><p>Durable molds for hollow, seamless rotomolded products.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#thermoforming-molds"><span class="mold-row__idx">03</span><h3>Thermoforming &amp; Vacuum Forming Molds</h3><p>Forming tools for sheet thermoforming and vacuum forming applications.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#compression-molds"><span class="mold-row__idx">04</span><h3>Compression Molds</h3><p>Robust compression tooling for rubber, thermoset and composite parts.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#stamping-dies"><span class="mold-row__idx">05</span><h3>Stamping Dies</h3><p>Dies and press tooling machined accurately to your drawings.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#prototype-molds"><span class="mold-row__idx">06</span><h3>Prototype Molds</h3><p>Fast-turn aluminum and hybrid prototype molds to prove designs before production.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#tooling-fixtures"><span class="mold-row__idx">07</span><h3>Tooling, Jigs &amp; Fixtures</h3><p>Custom tooling, fixtures and components for special-purpose machinery.</p>[[i-arrow]]</a></li>
+      <li class="reveal"><a class="mold-row" href="molds_tooling.html#models-patterns"><span class="mold-row__idx">08</span><h3>Patterns &amp; Models</h3><p>Patterns and models for foundries, pattern shops and product development.</p>[[i-arrow]]</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">How we work</span>
+        <h2 id="process-title">From sketch to steel, in five steps.</h2>
+      </div>
+      <p class="reveal" style="--rd:.1s">A simple, transparent process built around customer focus, quality service, reliability and just-in-time delivery.</p>
+    </header>
+    <ol class="process">
+      <li class="step reveal">
+        <div class="step__marker"><span class="step__num">01</span><span class="step__line"></span></div>
+        <h3>Consult &amp; quote</h3>
+        <p>Share drawings, a sample part or an idea. We review the material, volumes and timeline and recommend the most cost-effective tooling approach.</p>
+      </li>
+      <li class="step reveal" style="--rd:.08s">
+        <div class="step__marker"><span class="step__num">02</span><span class="step__line"></span></div>
+        <h3>Design &amp; 3D model</h3>
+        <p>Part design, surface modeling and mold design built for manufacturability, or a 2D-to-3D conversion of your existing prints.</p>
+      </li>
+      <li class="step reveal" style="--rd:.16s">
+        <div class="step__marker"><span class="step__num">03</span><span class="step__line"></span></div>
+        <h3>CNC programming</h3>
+        <p>Toolpaths programmed in-house for high-speed machining, accurate surfaces and quick turnaround.</p>
+      </li>
+      <li class="step reveal" style="--rd:.24s">
+        <div class="step__marker"><span class="step__num">04</span><span class="step__line"></span></div>
+        <h3>Machining &amp; mold build</h3>
+        <p>Aluminum, hybrid and steel molds machined on our HAAS machining centers and CNC lathe, then finished by skilled mold makers.</p>
+      </li>
+      <li class="step reveal" style="--rd:.32s">
+        <div class="step__marker"><span class="step__num">05</span></div>
+        <h3>Delivery &amp; support</h3>
+        <p>Just-in-time delivery, with ongoing engineering support for changes, new revisions and future programs.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="section section--ink2 section--grid" aria-labelledby="equip-title">
+  <div class="container equip">
+    <figure class="envelope reveal">
+      <svg viewBox="20 120 400 345" role="img" aria-labelledby="env-title">
+        <title id="env-title">Maximum CNC machining envelope: 50 by 20 by 20 inches</title>
+        <path class="env-hidden" d="M150 260L366.5 385M150 260L63.4 310M150 260V160"/>
+        <path class="env-top" d="M150 160L366.5 285L279.9 335L63.4 210Z"/>
+        <path class="env-edge" d="M63.4 210V310L279.9 435L366.5 385V285M279.9 335V435"/>
+        <path class="env-dim" d="M52.4 329L268.9 454M290.9 454L377.5 404M386.5 290V380"/>
+        <text class="env-label" x="150" y="414" text-anchor="middle" transform="rotate(30 150 414)"><tspan class="k">X</tspan> 50&Prime;</text>
+        <text class="env-label" x="346" y="449" text-anchor="middle" transform="rotate(-30 346 449)"><tspan class="k">Y</tspan> 20&Prime;</text>
+        <text class="env-label" x="404" y="335" text-anchor="middle" transform="rotate(-90 404 335)"><tspan class="k">Z</tspan> 20&Prime;</text>
+        <circle class="env-spindle" cx="215" cy="248" r="5"/>
+        <path class="env-spindle-line" d="M215 243V140"/>
+      </svg>
+      <figcaption>Max. in-house machining envelope &middot; aluminum alloys &amp; steel</figcaption>
+    </figure>
+
+    <div>
+      <div class="reveal">
+        <span class="eyebrow">Shop floor</span>
+        <h2 class="h2">High-speed CNC machining, in-house.</h2>
+        <p class="muted-dark">We use the latest in high-speed machining for quick turnaround and excellent quality. Parts and molds up to 50&Prime; &times; 20&Prime; &times; 20&Prime; are machined in-house. Larger projects are completed with trusted local partners, so you still get one complete solution.</p>
+      </div>
+      <ul class="machines">
+        <li class="machine reveal"><span class="machine__icon">[[i-mill]]</span><div><h3>HAAS VF4</h3><p>3-axis vertical machining center with 4th-axis provision</p></div><span class="tag tag--accent">In service</span></li>
+        <li class="machine reveal" style="--rd:.06s"><span class="machine__icon">[[i-mill]]</span><div><h3>HAAS VF5</h3><p>3-axis vertical machining center</p></div><span class="tag">Coming soon</span></li>
+        <li class="machine reveal" style="--rd:.12s"><span class="machine__icon">[[i-lathe]]</span><div><h3>Ikegai TUR15</h3><p>CNC lathe with C-axis</p></div><span class="tag tag--accent">In service</span></li>
+        <li class="machine reveal" style="--rd:.18s"><span class="machine__icon">[[i-drill]]</span><div><h3>Conventional milling, turning &amp; drilling</h3><p>Manual mill and drill press for secondary operations</p></div><span class="tag tag--accent">In service</span></li>
+      </ul>
+      <a class="text-link text-link--light reveal" href="molds_tooling.html#capabilities">See full machining capabilities [[i-arrow]]</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section section--white" aria-labelledby="why-title">
+  <div class="container why">
+    <div>
+      <div class="reveal">
+        <span class="eyebrow">Why SDS Tooling</span>
+        <h2 class="h2" id="why-title">Built on customer focus, quality and just-in-time delivery.</h2>
+      </div>
+      <ul class="why__list">
+        <li class="reveal"><span class="why__icon">[[i-design]]</span><h3>Engineering-led design</h3><p>Good part design is where quality starts. We design for manufacturability, so your mold is more cost-effective to build.</p></li>
+        <li class="reveal" style="--rd:.06s"><span class="why__icon">[[i-speed]]</span><h3>Quick turnaround</h3><p>High-speed machining and in-house CNC programming keep lead times short and surfaces accurate.</p></li>
+        <li class="reveal"><span class="why__icon">[[i-trend]]</span><h3>Lean &amp; cost-effective</h3><p>Lean manufacturing and modern technology let us offer the best possible price without cutting corners.</p></li>
+        <li class="reveal" style="--rd:.06s"><span class="why__icon">[[i-family]]</span><h3>Family-owned &amp; accountable</h3><p>You work directly with the people who build your tooling: a partner who'll be there for the long run.</p></li>
+      </ul>
+    </div>
+    <figure class="quote reveal" style="--rd:.1s">
+      <blockquote>We believe that a quality part comes from a quality mold and a good part design.</blockquote>
+      <p class="quote__sub">Thin-wall molding, simple parts or complicated tight-tolerance parts: SDS can handle your part needs.</p>
+      <figcaption><b>Manjunatha Venkat &amp; Srinivasa Venkat</b>SDS Tooling Inc.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="section section--tight" aria-labelledby="clients-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <span class="eyebrow">Trusted across Ontario</span>
+      <h2 id="clients-title">Plastics processors, foundries and pattern makers rely on SDS.</h2>
+    </header>
+    <ul class="clients reveal">
+      <li>Canam Plastics 2000 Inc.</li>
+      <li>Supreme Tooling Group <small>(ABC Group)</small></li>
+      <li>Breyer Castings Technologies Inc.</li>
+      <li>Ontario Plastics</li>
+      <li>Supreme Patterns &amp; Moulds Ltd.</li>
+      <li class="clients__more">&amp; many more</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ + AREAS -->
+<section class="section section--white" aria-labelledby="faq-title">
+  <div class="container faq-wrap">
+    <div class="faq-wrap__aside">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="h2" id="faq-title">Questions about custom molds &amp; tooling</h2>
+        <p class="muted">Can't find your answer? <a href="contact.html">Ask our engineers</a>. We're happy to talk through your project.</p>
+      </div>
+      <div class="areas-card reveal">
+        <h3>Serving Brampton, the GTA &amp; Ontario</h3>
+        <p>Located in Brampton, close to Toronto Pearson Airport, with easy access to manufacturers across the Greater Toronto Area.</p>
+        <ul class="areas">
+          {{areas_html}}
+        </ul>
+      </div>
+    </div>
+    <div class="faq">
+      {{faq_html}}
+    </div>
+  </div>
+</section>

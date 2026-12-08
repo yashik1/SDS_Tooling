@@ -1,0 +1,26 @@
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container page-hero__inner">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">{{crumb}}</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">{{eyebrow}}</span>
+      <h1 id="page-title">{{h1}}</h1>
+      <p class="page-hero__lead">{{lead}}</p>
+    </div>
+    <div class="page-hero__art" aria-hidden="true">
+      <svg viewBox="0 0 240 240">
+        <circle class="ring ring--spin" cx="120" cy="120" r="104"/>
+        <circle class="ring" cx="120" cy="120" r="78"/>
+        <path class="cross" d="M120 0v52M120 188v52M0 120h52M188 120h52"/>
+        <path class="tick" d="M120 16v10M120 214v10M16 120h10M214 120h10"/>
+        <text x="140" y="22">R 4.100</text>
+        <text x="150" y="232">&#8960; 6.250</text>
+      </svg>
+      <span class="page-hero__icon">[[{{art_icon}}]]</span>
+    </div>
+  </div>
+</section>
