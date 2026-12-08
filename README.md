@@ -76,16 +76,17 @@ Each page targets its own cluster, so pages don't compete with each other. Keywo
 
 After launch: submit `https://www.sdstooling.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and make sure the **Google Business Profile** uses the same name, address and phone as the website.
 
-## Hosting (Railway)
+## Hosting (Vercel)
 
-The site is hosted on **Railway** (workspace "yashik1's Projects", project `sds-tooling`), deployed from this GitHub repo. The `Dockerfile` at the repo root builds a small [Caddy](https://caddyserver.com) image that serves `site/`.
+The site is hosted on **Vercel** (team "yashik1's projects", project `sds-tooling`), linked to this GitHub repo with **Root Directory = `site`**, Framework "Other" and no build or install command. Vercel serves the static files from its global CDN.
 
-- **Every push to `main` redeploys automatically.**
-- `Caddyfile` holds the Railway equivalents of `.htaccess`: the `contactus.php` and `privacy-policy.htm` 301 redirects, the security headers, gzip/zstd compression, asset caching and the custom 404 page. It also sends `X-Robots-Tag: noindex` on `*.up.railway.app` addresses, so the Railway URL isn't indexed as a duplicate of the real domain.
-- **Connecting sdstooling.com**: in Railway, open the service → Settings → Networking → Custom Domain, add `www.sdstooling.com` (and `sdstooling.com`), then create the DNS records Railway shows at the domain registrar. HTTPS certificates are issued automatically. Once DNS points to Railway, the compromised old host is no longer serving the site, but still clean up or close that hosting account.
+- **Every push to `main` deploys to production automatically.** Other branches get preview URLs.
+- `site/vercel.json` holds the Vercel equivalents of `.htaccess`: the `contactus.php` and `privacy-policy.htm` 301 redirects and the security headers. It also sends `X-Robots-Tag: noindex` on `*.vercel.app` addresses, so the Vercel URL isn't indexed as a duplicate of the real domain.
+- **Plan**: Vercel's free Hobby plan is for non-commercial use only, so a business site like this one should run on the Pro plan.
+- **Connecting sdstooling.com**: in Vercel, open the project → Settings → Domains, add `www.sdstooling.com` and `sdstooling.com` (redirect the apex to www), then set the DNS records Vercel shows at the domain registrar. HTTPS certificates are issued automatically. Once DNS points to Vercel, the compromised old host is no longer serving the site, but still clean up or close that hosting account.
 - Because the build runs locally (`python _build/build.py`), commit the regenerated `site/` files along with any template changes.
 
-**Alternative host (Vercel).** `site/vercel.json` and `site/.vercelignore` carry the same redirects and headers for Vercel. To use Vercel instead, import the repo in the Vercel dashboard with **Root Directory = `site`**, Framework "Other" and no build command. The Dockerfile is ignored there.
+**Alternative host (Railway or any Docker host).** The `Dockerfile` and `Caddyfile` at the repo root build a small [Caddy](https://caddyserver.com) image that serves `site/` with the same redirects, headers and 404 page (plus `noindex` on `*.up.railway.app`). Vercel ignores them.
 
 ## Preview locally
 
