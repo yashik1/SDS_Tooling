@@ -3,6 +3,7 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/contactus.php", "destination": "/contact.html", "permanent": true },
     { "source": "/privacy-policy.htm", "destination": "/privacy-policy.html", "permanent": true }
   ],

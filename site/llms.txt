@@ -1,0 +1,26 @@
+# SDS Tooling Inc.
+
+> Family-owned custom mold maker and CNC tooling shop in Brampton, Ontario, Canada. SDS Tooling designs plastic parts and molds, writes CNC programs, and builds aluminum, hybrid and steel molds for extrusion blow molding, rotational molding, thermoforming and compression molding, plus prototype molds, stamping dies, fixtures and patterns.
+
+- Address: 140 Advance Blvd, Unit 8, Brampton, ON L6T 4Z8, Canada (near Toronto Pearson Airport)
+- Phone: 905-793-5273 | Fax: 905-793-2719
+- Email: info@sdstooling.com
+- Service area: Brampton, the Greater Toronto Area and Ontario
+- Facility: 5,000 sq. ft., in-house design, CNC programming and machining
+- CNC machining envelope: 50 x 20 x 20 inches (larger work with local partners)
+- Equipment: HAAS VF4 vertical machining center, Ikegai TUR15 CNC lathe, conventional milling and drilling
+
+## Pages
+
+- [Home](https://www.sdstooling.com/): Overview of SDS Tooling, its capabilities, equipment and frequently asked questions
+- [Services](https://www.sdstooling.com/services.html): Mold design, CNC programming, custom molds, turnkey projects, onsite consulting, 3D modeling, aftermarket parts
+- [Mold Design & CNC Programming](https://www.sdstooling.com/design_programming.html): Product design, surface modeling, mold design, reverse engineering, 2D-to-3D CAD conversion, CNC programming
+- [Custom Molds & Tooling](https://www.sdstooling.com/molds_tooling.html): Extrusion blow, roto, thermoforming, compression and prototype molds; stamping dies; fixtures; CNC equipment
+- [Aftermarket Parts & Reverse Engineering](https://www.sdstooling.com/aftermarket.html): From a 2D print or sample part to a 3D model, rapid prototype and production mold
+- [About SDS Tooling](https://www.sdstooling.com/company.html): Family-owned mold shop in Brampton: mission, facility and clients
+- [Request a Quote](https://www.sdstooling.com/contact.html): Quote form, phone, email, address and what to include in a request
+
+## Optional
+
+- [Privacy Policy](https://www.sdstooling.com/privacy-policy.html)
+- [Sitemap](https://www.sdstooling.com/sitemap.xml)

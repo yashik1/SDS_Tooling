@@ -40,7 +40,10 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "LocalBusiness",
+   "@type": [
+    "Organization",
+    "LocalBusiness"
+   ],
    "@id": "https://www.sdstooling.com/#business",
    "name": "SDS Tooling Inc.",
    "description": "Family-owned custom mold maker in Brampton, Ontario offering mold design, CNC programming and custom molds and tooling for the plastics industry.",
@@ -197,6 +200,14 @@
    "about": {
     "@id": "https://www.sdstooling.com/#business"
    },
+   "author": {
+    "@id": "https://www.sdstooling.com/#business"
+   },
+   "publisher": {
+    "@id": "https://www.sdstooling.com/#business"
+   },
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
    "inLanguage": "en-CA"
   },
   {
@@ -215,6 +226,52 @@
      "item": "https://www.sdstooling.com/contact.html"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.sdstooling.com/contact.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What should I include in a quote request?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Send drawings, CAD files or photos of your part, the material and molding process (for example blow molding, roto molding or thermoforming), estimated quantities or production volume, and your target delivery date. 2D files can be PDF or DWG/DXF; 3D files can be STEP or IGES."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens after I send a request?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An SDS Tooling engineer reviews your drawings, files or sample details, then contacts you to discuss the material, molding process, quantities and timeline. We then come back to you with the best approach for your part and a quote."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How quickly will SDS Tooling respond?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We aim to contact you within 48 hours of receiving your request to discuss your project. For urgent work, call us at 905-793-5273."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I send a sample part instead of a drawing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. If you don't have a drawing or 3D model, a sample part is a great starting point. Contact us and we will arrange how to get the part to our shop in Brampton, then reverse engineer it into a 3D CAD model."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my drawings and designs be kept confidential?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Drawings, CAD data, sample parts and project details you share with SDS Tooling are treated as confidential and used only to quote and complete your work. We are happy to sign a non-disclosure agreement on request."
+     }
+    }
+   ]
   }
  ]
 }
@@ -225,7 +282,7 @@
 
 <header class="site-header">
   <div class="container header__inner">
-    <a class="logo" href="index.html" aria-label="SDS Tooling Inc. - home">
+    <a class="logo" href="/" aria-label="SDS Tooling Inc. - home">
       <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
         <rect x="0" y="0" width="40" height="40" rx="9" fill="#FF6A1F"/>
         <g fill="none" stroke="#0C0F14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -259,7 +316,7 @@
     <div>
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
-          <li><a href="index.html">Home</a></li>
+          <li><a href="/">Home</a></li>
           <li aria-current="page">Contact</li>
         </ol>
       </nav>
@@ -370,13 +427,29 @@
     </aside>
   </div>
 </section>
+<section class="section section--white" aria-labelledby="faq-title">
+  <div class="container faq-wrap">
+    <div class="faq-wrap__aside reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2" id="faq-title">Questions about requesting a quote</h2>
+      <p class="muted">Can't find your answer? <a href="contact.html">Ask our engineers</a> or call <a href="tel:+19057935273">905-793-5273</a>.</p>
+    </div>
+    <div class="faq">
+      <details class="reveal" open><summary><h3 class="faq__q">What should I include in a quote request?</h3></summary><div class="faq__a"><p>Send drawings, CAD files or photos of your part, the material and molding process (for example blow molding, roto molding or thermoforming), estimated quantities or production volume, and your target delivery date. 2D files can be PDF or DWG/DXF; 3D files can be STEP or IGES.</p></div></details>
+<details class="reveal"><summary><h3 class="faq__q">What happens after I send a request?</h3></summary><div class="faq__a"><p>An SDS Tooling engineer reviews your drawings, files or sample details, then contacts you to discuss the material, molding process, quantities and timeline. We then come back to you with the best approach for your part and a quote.</p></div></details>
+<details class="reveal"><summary><h3 class="faq__q">How quickly will SDS Tooling respond?</h3></summary><div class="faq__a"><p>We aim to contact you within 48 hours of receiving your request to discuss your project. For urgent work, call us at 905-793-5273.</p></div></details>
+<details class="reveal"><summary><h3 class="faq__q">Can I send a sample part instead of a drawing?</h3></summary><div class="faq__a"><p>Yes. If you don&#x27;t have a drawing or 3D model, a sample part is a great starting point. Contact us and we will arrange how to get the part to our shop in Brampton, then reverse engineer it into a 3D CAD model.</p></div></details>
+<details class="reveal"><summary><h3 class="faq__q">Will my drawings and designs be kept confidential?</h3></summary><div class="faq__a"><p>Yes. Drawings, CAD data, sample parts and project details you share with SDS Tooling are treated as confidential and used only to quote and complete your work. We are happy to sign a non-disclosure agreement on request.</p></div></details>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="logo" href="index.html" aria-label="SDS Tooling Inc. - home">
+        <a class="logo" href="/" aria-label="SDS Tooling Inc. - home">
           <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
             <rect x="0" y="0" width="40" height="40" rx="9" fill="#FF6A1F"/>
             <g fill="none" stroke="#0C0F14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -428,7 +501,7 @@
     </div>
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> SDS Tooling Inc. All rights reserved.</p>
+      <p>&copy; <span data-year>2026</span> SDS Tooling Inc. All rights reserved. <span class="footer__updated">Published by SDS Tooling Inc. &middot; Updated <time datetime="2026-12-07">December 7, 2026</time></span></p>
       <p class="footer__keywords">Mold Maker &middot; Mold Design &middot; CNC Programming &middot; Custom Molds &amp; Tooling &middot; Brampton, Ontario</p>
     </div>
   </div>

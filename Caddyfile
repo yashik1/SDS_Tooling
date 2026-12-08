@@ -21,6 +21,7 @@
 	header @railway X-Robots-Tag "noindex"
 
 	# Old URLs from the previous site.
+	redir /index.html / 301
 	redir /contactus.php /contact.html 301
 	redir /privacy-policy.htm /privacy-policy.html 301
 

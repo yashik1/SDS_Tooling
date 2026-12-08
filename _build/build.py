@@ -45,6 +45,7 @@ SITE = {
     "region": "ON",
     "country": "CA",
     "hours": "",  # e.g. "Mon-Fri, 8:00 am - 5:00 pm" (shown only when filled in)
+    "published": "2026-12-07",  # first publication of this site (schema datePublished)
     # Optional form backend (Formspree, Basin, Getform...). Leave empty to use the
     # built-in email fallback, which opens the visitor's mail app with the request.
     "form_endpoint": "",
@@ -105,21 +106,180 @@ FAQ = [
     ),
 ]
 
+# Page-specific questions. Each list is shown on its page as a FAQ section and
+# mirrored in FAQPage schema. Answers use only facts stated elsewhere on the site.
+SERVICES_FAQ = [
+    (
+        "What services does SDS Tooling offer?",
+        "SDS Tooling offers mold design and CNC programming, custom molds and tooling, turnkey mold projects and "
+        "custom orders, onsite engineering consulting, 3D modeling and CAD conversion, and aftermarket parts with "
+        "reverse engineering. The work is handled in-house at our shop in Brampton, Ontario.",
+    ),
+    (
+        "Can I order a single service, such as CNC programming or a 3D model?",
+        "Yes. Every service is available on its own. Bring SDS Tooling in for exactly the piece you need, such as a "
+        "3D model, a set of CNC programs or a custom fixture, or hand over a complete design-to-mold project.",
+    ),
+    (
+        "What is a turnkey mold project?",
+        "In a turnkey project, SDS Tooling handles everything from concept and part design through mold design, "
+        "CNC programming, mold building and delivery. You get one point of contact and one accountable team, and "
+        "larger work is completed with trusted local partners.",
+    ),
+    (
+        "Do you provide onsite engineering consulting?",
+        "Yes. SDS Tooling engineers visit customers across Brampton, the GTA and Ontario to review part designs for "
+        "manufacturability, plan new tooling, and support new product launches and production challenges.",
+    ),
+]
+
+DESIGN_FAQ = [
+    (
+        "What file formats can you work with?",
+        "We work from 2D drawings and prints (PDF, DWG/DXF or scanned prints), 3D CAD files (STEP, IGES), sketches "
+        "and physical sample parts. If you have something else, send it and we will tell you how we can use it.",
+    ),
+    (
+        "Can you convert 2D drawings into 3D CAD models?",
+        "Yes. SDS Tooling converts 2D drawings, prints and sketches into fully detailed 3D models that are ready for "
+        "tooling and CNC machining. We also translate and clean up existing 3D models between CAD formats.",
+    ),
+    (
+        "Do you design the plastic part as well as the mold?",
+        "Yes. Our engineers design the plastic part with wall thickness, draft and ribs considered from day one, "
+        "then design the mold and program the CNC machines that cut it. Because one team does all three, "
+        "manufacturability is built in from the first sketch.",
+    ),
+    (
+        "Can you write CNC programs for our own machines?",
+        "Yes. CNC programming is available as a standalone service. We create efficient toolpaths for high-speed "
+        "machining of molds, parts and fixtures, ready to run on our shop floor or yours.",
+    ),
+]
+
+MOLDS_FAQ = [
+    (
+        "Which molding processes do you build molds for?",
+        "SDS Tooling builds molds for extrusion blow molding, rotational (roto) molding, thermoforming and vacuum "
+        "forming, and compression molding. We also make prototype molds, stamping dies, jigs and fixtures, models "
+        "and patterns, and components for special-purpose machinery.",
+    ),
+    (
+        "Should my mold be aluminum, hybrid or steel?",
+        "It depends on your production volume, lead time and budget. Aluminum molds are fast to machine and suit "
+        "prototypes, blow molds and short-to-medium runs. Hybrid molds add steel where wear matters. Steel molds "
+        "give maximum durability for long production runs. We recommend the right construction for each project.",
+    ),
+    (
+        "What CNC equipment does SDS Tooling use?",
+        "Our shop runs a HAAS VF4 vertical machining center (3-axis, with provision for a 4th axis) and an Ikegai "
+        "TUR15 CNC lathe with C-axis turning, plus a conventional mill and a drill press for secondary and one-off "
+        "work. A HAAS VF5 vertical machining center is coming soon.",
+    ),
+    (
+        "What if my mold is bigger than your machines can handle?",
+        "Our in-house machining envelope is 50 x 20 x 20 inches. For larger molds and parts, SDS Tooling works with "
+        "trusted local partners, so you still get a complete solution from one supplier.",
+    ),
+]
+
+AFTERMARKET_FAQ = [
+    (
+        "Can you make a replacement part without the original CAD data?",
+        "Yes. Send SDS Tooling a 2D print or a sample part. We convert the print, or reverse engineer the sample, "
+        "into an accurate 3D CAD model, build a rapid prototype to check fit and function, then design and machine "
+        "the production mold in-house.",
+    ),
+    (
+        "What condition does the sample part need to be in?",
+        "Original, worn or broken parts are all welcome. Our engineers reverse engineer the part into a dimensioned "
+        "3D CAD model that becomes the basis for the prototype and the production mold.",
+    ),
+    (
+        "Why build a rapid prototype before the production mold?",
+        "A rapid prototype costs a fraction of a production mold. It lets you check the part on your actual "
+        "assembly with the real mating components, and catch design issues while changes are still quick and "
+        "inexpensive in CAD.",
+    ),
+    (
+        "Can the part be changed or improved during reverse engineering?",
+        "Yes. If the original part needs changes, SDS Tooling customizes the design to your specific needs while "
+        "building the 3D model, before any steel is cut.",
+    ),
+]
+
+COMPANY_FAQ = [
+    (
+        "Is SDS Tooling a family-owned business?",
+        "Yes. SDS Tooling Inc. is a family-owned and operated custom mold and tooling company. Our in-house "
+        "engineers, mold makers and machinists handle everything from single-component projects to multiple-part "
+        "programs.",
+    ),
+    (
+        "Where is SDS Tooling located?",
+        f"SDS Tooling operates a 5,000 sq. ft. facility at {SITE['street']}, {SITE['city']}, Ontario "
+        f"{SITE['postal']}, close to Toronto Pearson Airport, and serves manufacturers across the Greater Toronto "
+        "Area and Ontario.",
+    ),
+    (
+        "Which industries does SDS Tooling work with?",
+        "Our customers include plastics processors (blow molders, rotomolders, thermoformers and compression "
+        "molders), foundries and casting companies, mold and pattern shops, OEMs and product developers, "
+        "special-purpose machinery builders, and aftermarket and replacement-part suppliers.",
+    ),
+    (
+        "What does just-in-time delivery mean for my project?",
+        "Your tooling is delivered when your production schedule needs it. Lean manufacturing and high-speed CNC "
+        "machining keep lead times short and prices competitive.",
+    ),
+]
+
+CONTACT_FAQ = [
+    (
+        "What should I include in a quote request?",
+        "Send drawings, CAD files or photos of your part, the material and molding process (for example blow "
+        "molding, roto molding or thermoforming), estimated quantities or production volume, and your target "
+        "delivery date. 2D files can be PDF or DWG/DXF; 3D files can be STEP or IGES.",
+    ),
+    (
+        "What happens after I send a request?",
+        "An SDS Tooling engineer reviews your drawings, files or sample details, then contacts you to discuss the "
+        "material, molding process, quantities and timeline. We then come back to you with the best approach for "
+        "your part and a quote.",
+    ),
+    (
+        "How quickly will SDS Tooling respond?",
+        "We aim to contact you within 48 hours of receiving your request to discuss your project. For urgent "
+        f"work, call us at {SITE['phone_display']}.",
+    ),
+    (
+        "Can I send a sample part instead of a drawing?",
+        "Yes. If you don't have a drawing or 3D model, a sample part is a great starting point. Contact us and we "
+        "will arrange how to get the part to our shop in Brampton, then reverse engineer it into a 3D CAD model.",
+    ),
+    (
+        "Will my drawings and designs be kept confidential?",
+        "Yes. Drawings, CAD data, sample parts and project details you share with SDS Tooling are treated as "
+        "confidential and used only to quote and complete your work. We are happy to sign a non-disclosure "
+        "agreement on request.",
+    ),
+]
+
 NAV_KEYS = ["home", "services", "design", "molds", "aftermarket", "company", "contact", "none"]
 
 PAGES = [
     dict(
         slug="index.html", nav="home", priority="1.0", cta=True, body_class="page-home",
-        title="Mold Maker in Brampton, ON | Custom Molds & CNC Tooling | SDS Tooling",
-        desc="Family-owned mold maker in Brampton, Ontario. Mold design, CNC programming and custom molds: "
-             "blow, roto, thermoforming, compression and prototype tooling. Request a quote.",
+        title="Mold Maker & CNC Tooling in Brampton, ON | SDS Tooling",
+        desc="Family-owned mold maker in Brampton, Ontario. Mold design, CNC programming and custom blow, roto, "
+             "thermoforming, compression and prototype molds.",
         keywords="mold maker Brampton, custom mold manufacturing Ontario, mold design and CNC programming, "
                  "plastic mold tooling GTA, blow molds, roto molds, thermoforming molds, prototype molds",
-        faq=True,
+        faq=FAQ,
     ),
     dict(
         slug="services.html", nav="services", priority="0.9", cta=True, body_class="page-inner",
-        title="Mold Making & Tooling Services in Brampton, Ontario | SDS Tooling",
+        title="Mold Making & Tooling Services, Brampton ON | SDS Tooling",
         desc="Full-service mold shop in Brampton: mold design, CNC programming, custom molds and tooling, "
              "turnkey projects, onsite engineering consulting and 3D modeling.",
         keywords="mold making services, tooling services Brampton, turnkey mold projects, onsite engineering "
@@ -129,10 +289,11 @@ PAGES = [
         lead="One in-house team for product design, mold design, CNC programming and mold manufacturing, "
              "serving plastics processors and manufacturers across Brampton, the GTA and Ontario.",
         service=dict(name="Mold making and tooling services", types=SERVICES),
+        faq=SERVICES_FAQ, faq_title="Questions about our mold &amp; tooling services",
     ),
     dict(
         slug="design_programming.html", nav="design", priority="0.9", cta=True, body_class="page-inner",
-        title="Mold Design & CNC Programming Services | Brampton, ON | SDS Tooling",
+        title="Mold Design & CNC Programming in Brampton | SDS Tooling",
         desc="Mold design, product design, surface modeling, reverse engineering, 2D-to-3D CAD conversion and "
              "CNC programming for plastic parts and molds. Brampton, Ontario.",
         keywords="mold design services, CNC programming services, plastic product design, surface modeling, "
@@ -144,12 +305,13 @@ PAGES = [
         service=dict(name="Mold design and CNC programming", types=[
             "Product design", "Surface modeling", "Blow mold and vacuum forming design", "Reverse engineering",
             "Pattern design", "CAD conversion (2D to 3D)", "CNC programming"]),
+        faq=DESIGN_FAQ, faq_title="Questions about mold design &amp; CNC programming",
     ),
     dict(
         slug="molds_tooling.html", nav="molds", priority="0.9", cta=True, body_class="page-inner",
-        title="Custom Molds & Tooling: Blow, Roto, Thermoforming | SDS Tooling",
-        desc="Custom extrusion blow molds, roto molds, thermoforming molds, compression molds, stamping dies and "
-             "prototype molds in aluminum and steel. CNC machining up to 50 x 20 x 20 in.",
+        title="Custom Blow, Roto & Thermoforming Molds | SDS Tooling",
+        desc="Custom extrusion blow, roto, thermoforming and compression molds, stamping dies and prototype molds "
+             "in aluminum or steel. CNC machining to 50 x 20 x 20 in.",
         keywords="custom molds Ontario, extrusion blow molds, rotational molds, roto molds, thermoforming molds, "
                  "compression molds, stamping dies, prototype molds, aluminum molds, CNC machining Brampton, jigs and fixtures",
         icon="i-mold", crumb="Molds &amp; Tooling", eyebrow="Molds &amp; Tooling",
@@ -159,10 +321,11 @@ PAGES = [
         service=dict(name="Custom mold and tooling manufacturing", types=[
             "Extrusion blow molds", "Rotational molds", "Thermoforming molds", "Compression molds",
             "Stamping dies", "Prototype molds", "Tooling and fixtures", "CNC machining"]),
+        faq=MOLDS_FAQ, faq_title="Questions about custom molds &amp; tooling",
     ),
     dict(
         slug="aftermarket.html", nav="aftermarket", priority="0.8", cta=True, body_class="page-inner",
-        title="Aftermarket Parts, Reverse Engineering & Prototyping | SDS Tooling",
+        title="Reverse Engineering & Aftermarket Parts | SDS Tooling",
         desc="No 3D model? Send a 2D print or a sample part. SDS Tooling reverse engineers it to 3D, builds a "
              "rapid prototype and makes the mold for your aftermarket part.",
         keywords="aftermarket plastic parts, reverse engineering services, sample part to 3D model, 2D drawing to "
@@ -173,18 +336,20 @@ PAGES = [
              "we'll take it from 3D model to prototype to production mold.",
         service=dict(name="Aftermarket part reverse engineering and tooling", types=[
             "Reverse engineering", "2D to 3D model conversion", "Rapid prototyping", "Aftermarket part molds"]),
+        faq=AFTERMARKET_FAQ, faq_title="Questions about aftermarket parts &amp; reverse engineering",
     ),
     dict(
         slug="company.html", nav="company", priority="0.7", cta=True, body_class="page-inner",
-        title="About SDS Tooling | Family-Owned Mold Shop in Brampton, Ontario",
-        desc="SDS Tooling Inc. is a family-owned custom mold and tooling company near Toronto Pearson Airport in "
-             "Brampton, driven by customer focus, quality, reliability and JIT delivery.",
+        title="About SDS Tooling | Family-Owned Mold Shop, Brampton",
+        desc="SDS Tooling Inc. is a family-owned mold and tooling company in Brampton, near Toronto Pearson Airport, "
+             "built on quality, reliability and JIT delivery.",
         keywords="about SDS Tooling, family-owned mold shop Brampton, tool and mold maker Ontario, mold makers near "
                  "Toronto Pearson, lean manufacturing, just-in-time delivery",
         icon="i-family", crumb="Company", eyebrow="Company",
         h1="A Family-Owned Mold &amp; Tooling Company in Brampton",
         lead="Customer focus, quality service, reliability and just-in-time delivery: the principles we've built "
              "SDS Tooling Inc. on.",
+        faq=COMPANY_FAQ, faq_title="Questions about SDS Tooling",
     ),
     dict(
         slug="contact.html", nav="contact", priority="0.8", cta=False, body_class="page-inner",
@@ -196,6 +361,7 @@ PAGES = [
         h1="Request a Mold or Tooling Quote",
         lead="Tell us about your part or project. Drawings, CAD files, photos or just an idea are all a "
              "great place to start.",
+        faq=CONTACT_FAQ, faq_title="Questions about requesting a quote",
     ),
     dict(
         slug="privacy-policy.html", nav="none", priority="0.2", cta=False, body_class="page-inner",
@@ -260,7 +426,7 @@ def business_node() -> dict:
     if SITE["postal"]:
         address["postalCode"] = SITE["postal"]
     node = {
-        "@type": "LocalBusiness",
+        "@type": ["Organization", "LocalBusiness"],
         "@id": url + "/#business",
         "name": SITE["name"],
         "description": "Family-owned custom mold maker in Brampton, Ontario offering mold design, CNC programming "
@@ -299,7 +465,9 @@ def schema_for(page: dict) -> str:
          "publisher": {"@id": url + "/#business"}, "inLanguage": "en-CA"},
         {"@type": "WebPage", "@id": page_url(page["slug"]) + "#webpage", "url": page_url(page["slug"]),
          "name": page["title"], "description": page["desc"], "isPartOf": {"@id": url + "/#website"},
-         "about": {"@id": url + "/#business"}, "inLanguage": "en-CA"},
+         "about": {"@id": url + "/#business"}, "author": {"@id": url + "/#business"},
+         "publisher": {"@id": url + "/#business"}, "datePublished": SITE["published"], "dateModified": TODAY,
+         "inLanguage": "en-CA"},
     ]
     if page.get("crumb"):
         graph.append({
@@ -324,22 +492,26 @@ def schema_for(page: dict) -> str:
     if page.get("faq"):
         graph.append({
             "@type": "FAQPage",
+            "@id": page_url(page["slug"]) + "#faq",
             "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in page["faq"]
             ],
         })
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
-def faq_html() -> str:
+def faq_html(faq: list[tuple[str, str]]) -> str:
     items = []
-    for i, (q, a) in enumerate(FAQ):
+    for i, (q, a) in enumerate(faq):
         q_html = html.escape(q)
-        a_html = html.escape(a).replace("50 x 20 x 20 inches (X x Y x Z)", "50&Prime; &times; 20&Prime; &times; 20&Prime; (X &times; Y &times; Z)")
+        a_html = (html.escape(a)
+                  .replace("50 x 20 x 20 inches (X x Y x Z)", "50&Prime; &times; 20&Prime; &times; 20&Prime; (X &times; Y &times; Z)")
+                  .replace("50 x 20 x 20 inches", "50&Prime; &times; 20&Prime; &times; 20&Prime;"))
         items.append(
             f'<details class="reveal"{" open" if i == 0 else ""}>'
-            f"<summary>{q_html}</summary>"
+            f'<summary><h3 class="faq__q">{q_html}</h3></summary>'
             f'<div class="faq__a"><p>{a_html}</p></div></details>'
         )
     return "\n".join(items)
@@ -396,7 +568,10 @@ def build_page(page: dict, parts: dict) -> str:
         "body_class": page["body_class"],
         "year": TODAY[:4],
         "today": TODAY,
-        "faq_html": faq_html(),
+        "faq_html": faq_html(page.get("faq") or []),
+        "faq_title": page.get("faq_title", ""),
+        "faq_section": parts["faq_section"] if page.get("faq") and slug != "index.html" else "",
+        "updated_human": f"{_dt.date.fromisoformat(TODAY):%B} {_dt.date.fromisoformat(TODAY).day}, {TODAY[:4]}",
         "areas_html": areas_html(),
         "eyebrow": page.get("eyebrow", ""),
         "h1": page.get("h1", ""),
@@ -408,7 +583,8 @@ def build_page(page: dict, parts: dict) -> str:
     for key in NAV_KEYS:
         ctx[f"cur_{key}"] = ' aria-current="page"' if page["nav"] == key else ""
 
-    doc = parts["head"] + parts["header"] + '<main id="main">\n' + hero + body + "</main>\n" + "{{cta}}" + parts["footer"]
+    doc = (parts["head"] + parts["header"] + '<main id="main">\n' + hero + body + "{{faq_section}}" + "</main>\n"
+           + "{{cta}}" + parts["footer"])
     # two passes: the CTA/hero partials contain tokens of their own
     doc = fill(doc, ctx, slug)
     doc = fill(doc, ctx, slug)
@@ -429,6 +605,45 @@ def write_sitemap() -> None:
     (OUT / "sitemap.xml").write_text(xml, encoding="utf-8")
     robots = f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {SITE['url']}/sitemap.xml\n"
     (OUT / "robots.txt").write_text(robots, encoding="utf-8")
+
+
+LLMS_PAGES = [
+    ("index.html", "Home", "Overview of SDS Tooling, its capabilities, equipment and frequently asked questions"),
+    ("services.html", "Services", "Mold design, CNC programming, custom molds, turnkey projects, onsite consulting, 3D modeling, aftermarket parts"),
+    ("design_programming.html", "Mold Design & CNC Programming", "Product design, surface modeling, mold design, reverse engineering, 2D-to-3D CAD conversion, CNC programming"),
+    ("molds_tooling.html", "Custom Molds & Tooling", "Extrusion blow, roto, thermoforming, compression and prototype molds; stamping dies; fixtures; CNC equipment"),
+    ("aftermarket.html", "Aftermarket Parts & Reverse Engineering", "From a 2D print or sample part to a 3D model, rapid prototype and production mold"),
+    ("company.html", "About SDS Tooling", "Family-owned mold shop in Brampton: mission, facility and clients"),
+    ("contact.html", "Request a Quote", "Quote form, phone, email, address and what to include in a request"),
+]
+
+
+def write_llms_txt() -> None:
+    """A short Markdown guide for AI assistants (llmstxt.org convention)."""
+    lines = [
+        f"# {SITE['name']}",
+        "",
+        "> Family-owned custom mold maker and CNC tooling shop in Brampton, Ontario, Canada. SDS Tooling designs "
+        "plastic parts and molds, writes CNC programs, and builds aluminum, hybrid and steel molds for extrusion "
+        "blow molding, rotational molding, thermoforming and compression molding, plus prototype molds, stamping "
+        "dies, fixtures and patterns.",
+        "",
+        f"- Address: {SITE['street']}, {SITE['city']}, ON {SITE['postal']}, Canada (near Toronto Pearson Airport)",
+        f"- Phone: {SITE['phone_display']}" + (f" | Fax: {SITE['fax_display']}" if SITE.get("fax_display") else ""),
+        f"- Email: {SITE['email']}",
+        "- Service area: Brampton, the Greater Toronto Area and Ontario",
+        "- Facility: 5,000 sq. ft., in-house design, CNC programming and machining",
+        "- CNC machining envelope: 50 x 20 x 20 inches (larger work with local partners)",
+        "- Equipment: HAAS VF4 vertical machining center, Ikegai TUR15 CNC lathe, conventional milling and drilling",
+        "",
+        "## Pages",
+        "",
+    ]
+    for slug, name, note in LLMS_PAGES:
+        lines.append(f"- [{name}]({page_url(slug)}): {note}")
+    lines += ["", "## Optional", "", f"- [Privacy Policy]({page_url('privacy-policy.html')})",
+              f"- [Sitemap]({SITE['url']}/sitemap.xml)", ""]
+    (OUT / "llms.txt").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- #
@@ -550,7 +765,8 @@ def make_images() -> None:
 
 # --------------------------------------------------------------------------- #
 def main() -> None:
-    parts = {name: read(f"partials/{name}.html") for name in ("head", "header", "footer", "cta", "page_hero")}
+    parts = {name: read(f"partials/{name}.html")
+             for name in ("head", "header", "footer", "cta", "page_hero", "faq_section")}
     OUT.mkdir(parents=True, exist_ok=True)
     for page in PAGES:
         out = build_page(page, parts)
@@ -561,6 +777,8 @@ def main() -> None:
         print(f"  built {page['slug']}")
     write_sitemap()
     print("  built sitemap.xml, robots.txt")
+    write_llms_txt()
+    print("  built llms.txt")
     make_images()
     print("  built og-image.png, apple-touch-icon.png, logo-512.png")
     print(f"Done -> {OUT}")

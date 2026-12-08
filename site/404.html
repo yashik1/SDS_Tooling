@@ -40,7 +40,10 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "LocalBusiness",
+   "@type": [
+    "Organization",
+    "LocalBusiness"
+   ],
    "@id": "https://www.sdstooling.com/#business",
    "name": "SDS Tooling Inc.",
    "description": "Family-owned custom mold maker in Brampton, Ontario offering mold design, CNC programming and custom molds and tooling for the plastics industry.",
@@ -197,6 +200,14 @@
    "about": {
     "@id": "https://www.sdstooling.com/#business"
    },
+   "author": {
+    "@id": "https://www.sdstooling.com/#business"
+   },
+   "publisher": {
+    "@id": "https://www.sdstooling.com/#business"
+   },
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
    "inLanguage": "en-CA"
   },
   {
@@ -225,7 +236,7 @@
 
 <header class="site-header">
   <div class="container header__inner">
-    <a class="logo" href="index.html" aria-label="SDS Tooling Inc. - home">
+    <a class="logo" href="/" aria-label="SDS Tooling Inc. - home">
       <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
         <rect x="0" y="0" width="40" height="40" rx="9" fill="#FF6A1F"/>
         <g fill="none" stroke="#0C0F14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -259,7 +270,7 @@
     <div>
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
-          <li><a href="index.html">Home</a></li>
+          <li><a href="/">Home</a></li>
           <li aria-current="page">Page not found</li>
         </ol>
       </nav>
@@ -283,7 +294,7 @@
 <section class="section section--white">
   <div class="container">
     <div class="link-cards">
-      <a class="link-card" href="index.html"><div><span>Start over</span><b>Back to the homepage</b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="link-card" href="/"><div><span>Start over</span><b>Back to the homepage</b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="link-card" href="services.html"><div><span>Browse</span><b>Our mold &amp; tooling services</b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="link-card" href="molds_tooling.html"><div><span>Capabilities</span><b>Custom molds &amp; tooling</b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="link-card" href="contact.html"><div><span>Talk to us</span><b>Request a quote</b></div><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -296,7 +307,7 @@
   <div class="container">
     <div class="footer__grid">
       <div class="footer__brand">
-        <a class="logo" href="index.html" aria-label="SDS Tooling Inc. - home">
+        <a class="logo" href="/" aria-label="SDS Tooling Inc. - home">
           <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
             <rect x="0" y="0" width="40" height="40" rx="9" fill="#FF6A1F"/>
             <g fill="none" stroke="#0C0F14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -348,7 +359,7 @@
     </div>
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> SDS Tooling Inc. All rights reserved.</p>
+      <p>&copy; <span data-year>2026</span> SDS Tooling Inc. All rights reserved. <span class="footer__updated">Published by SDS Tooling Inc. &middot; Updated <time datetime="2026-12-07">December 7, 2026</time></span></p>
       <p class="footer__keywords">Mold Maker &middot; Mold Design &middot; CNC Programming &middot; Custom Molds &amp; Tooling &middot; Brampton, Ontario</p>
     </div>
   </div>
