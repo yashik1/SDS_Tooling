@@ -5,7 +5,7 @@ SDS Tooling Inc. - static site builder
 Assembles the pages in _build/pages/ with the shared head, header, footer and
 structured data (schema.org JSON-LD), then writes the finished website to ../site/.
 
-1. Fill in the CONTACT DETAILS in SITE below (phone, email, street address, hours).
+1. Check the CONTACT DETAILS in SITE below (phone, fax, email, street address, hours).
 2. Run:   python _build/build.py
 3. Upload everything inside the  site/  folder to the web host.
 
@@ -19,6 +19,7 @@ import datetime as _dt
 import html
 import json
 import re
+from urllib.parse import quote_plus
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -31,12 +32,15 @@ TODAY = _dt.date.today().isoformat()
 SITE = {
     "name": "SDS Tooling Inc.",
     "url": "https://www.sdstooling.com",
-    # TODO: replace the placeholders below with the client's real details.
-    "phone_display": "905-XXX-XXXX",
-    "phone_tel": "+1905XXXXXXX",
-    "email": "info@sdstooling.com",  # TODO: confirm the inbox that should receive quote requests
-    "street": "",  # e.g. "12 Example Court, Unit 3"  (shown only when filled in)
-    "postal": "",  # e.g. "L6T 0A0"                   (shown only when filled in)
+    # Contact details as published on the old sdstooling.com contact page and in
+    # business listings (Yellow Pages, Dun & Bradstreet). Confirm with the client.
+    "phone_display": "905-793-5273",
+    "phone_tel": "+19057935273",
+    "fax_display": "905-793-2719",  # leave empty to hide
+    "fax_tel": "+19057932719",
+    "email": "info@sdstooling.com",
+    "street": "140 Advance Blvd, Unit 8",  # shown only when filled in
+    "postal": "L6T 4Z8",                   # shown only when filled in
     "city": "Brampton",
     "region": "ON",
     "country": "CA",
@@ -282,6 +286,8 @@ def business_node() -> dict:
     }
     if "X" not in SITE["phone_tel"]:
         node["telephone"] = SITE["phone_tel"]
+    if SITE.get("fax_tel"):
+        node["faxNumber"] = SITE["fax_tel"]
     return node
 
 
@@ -350,16 +356,23 @@ def contact_ctx() -> dict:
         addr_lines.append(html.escape(street))
     addr_lines.append(f"{SITE['city']}, Ontario{(' ' + html.escape(postal)) if postal else ''}")
     hours = SITE["hours"]
+    fax = SITE.get("fax_display", "")
+    address_line = ", ".join([*([street] if street else []), f"{SITE['city']}, ON" + (f" {postal}" if postal else "")])
     return {
         "address_html": "<br>".join(addr_lines),
-        "address_line": ", ".join([*( [street] if street else []), f"{SITE['city']}, ON", *([postal] if postal else [])]),
+        "address_line": html.escape(address_line),
         "hours_li": (f'<li>[[i-clock]]<span>{html.escape(hours)}</span></li>' if hours else ""),
         "hours_card": (
             f'<div class="contact-card"><span class="contact-card__icon">[[i-clock]]</span>'
             f'<span><small>Shop hours</small><b>{html.escape(hours)}</b></span></div>' if hours else ""
         ),
+        "fax_li": (f'<li>[[i-file]]<span>Fax {html.escape(fax)}</span></li>' if fax else ""),
+        "fax_card": (
+            f'<div class="contact-card"><span class="contact-card__icon">[[i-file]]</span>'
+            f'<span><small>Fax</small><b>{html.escape(fax)}</b></span></div>' if fax else ""
+        ),
         "maps_url": "https://www.google.com/maps/search/?api=1&query="
-                    + re.sub(r"\s+", "+", f"SDS Tooling Inc {street} {SITE['city']} ON".strip()),
+                    + quote_plus(f"{SITE['name']}, {address_line}"),
     }
 
 

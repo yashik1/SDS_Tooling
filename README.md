@@ -15,15 +15,18 @@ _build/        <- page templates and build script (edit these, then rebuild)
   pages/       <- the body content of each page
 ```
 
-## Before going live: details to fill in
+## Before going live: details to confirm
 
-Open `_build/build.py` and edit the `SITE` block at the top, then run `python _build/build.py`.
+Contact details live in the `SITE` block at the top of `_build/build.py`. After editing it, run `python _build/build.py`.
+
+The values below were taken from the old sdstooling.com contact page (in search engines' saved copy, since the live contact page is compromised) and match the Yellow Pages and Dun & Bradstreet listings. **Confirm them with the client**, especially that the email inbox is monitored.
 
 | Setting | Current value | Notes |
 |---|---|---|
-| `phone_display` / `phone_tel` | `905-XXX-XXXX` placeholder | **Required.** Shown in the header CTA, footer and contact page |
-| `email` | `info@sdstooling.com` | **Confirm** this is the inbox that should receive quote requests |
-| `street`, `postal` | empty (only "Brampton, ON" is shown) | Add the street address for local SEO (Google Maps and schema) |
+| `phone_display` / `phone_tel` | 905-793-5273 | Shown in the CTA band, footer, contact page and schema |
+| `fax_display` / `fax_tel` | 905-793-2719 | Shown in the footer and contact page; leave empty to hide |
+| `email` | info@sdstooling.com | Receives quote requests from the form |
+| `street`, `postal` | 140 Advance Blvd, Unit 8 · L6T 4Z8 | Used for Google Maps, the footer and local-SEO schema |
 | `hours` | empty (hidden) | Optional, e.g. `Mon-Fri, 8:00 am - 5:00 pm` |
 | `form_endpoint` | empty | Optional. Without it, the quote form opens the visitor's email app pre-filled. For true form submission, create a free [Formspree](https://formspree.io) form and paste its URL here |
 
